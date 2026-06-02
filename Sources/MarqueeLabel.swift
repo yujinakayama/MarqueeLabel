@@ -223,7 +223,7 @@ open class MarqueeLabel: UILabel, CAAnimationDelegate {
      */
     open var awayFromHome: Bool {
         if let presentationLayer = sublabel.layer.presentation() {
-            return !(presentationLayer.position.x == homeLabelFrame.origin.x)
+            return !(presentationLayer.position.x == homeLabelFrame.midX)
         }
         
         return false
@@ -254,7 +254,7 @@ open class MarqueeLabel: UILabel, CAAnimationDelegate {
             return 0.0
         }
         
-        let progressFraction = abs((presentationLayer.position.x - homeLabelFrame.origin.x) / awayOffset)
+        let progressFraction = abs((presentationLayer.position.x - homeLabelFrame.midX) / awayOffset)
         return progressFraction
     }
     
